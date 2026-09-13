@@ -316,6 +316,7 @@ export type Database = {
           note: string | null
           phone: string | null
           updated_at: string
+          user_id: string | null
         }
         Insert: {
           birth_date?: string | null
@@ -331,6 +332,7 @@ export type Database = {
           note?: string | null
           phone?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
           birth_date?: string | null
@@ -346,6 +348,7 @@ export type Database = {
           note?: string | null
           phone?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: []
       }

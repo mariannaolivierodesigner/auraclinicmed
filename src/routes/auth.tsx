@@ -71,7 +71,7 @@ function AuthPage() {
         const { data, error } = await supabase.auth.signUp({
           ...parsed.data,
           options: {
-            emailRedirectTo: window.location.origin + "/admin",
+            emailRedirectTo: window.location.origin + dest,
             data: { full_name: fullName.trim() },
           },
         });

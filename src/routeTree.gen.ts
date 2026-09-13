@@ -18,6 +18,7 @@ import { Route as MagazineRouteImport } from './routes/magazine'
 import { Route as RisultatiRouteImport } from './routes/risultati'
 import { Route as TestimonianzeRouteImport } from './routes/testimonianze'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAreaPersonaleRouteImport } from './routes/_authenticated/area-personale'
 import { Route as LegaleCookieRouteImport } from './routes/legale.cookie'
 import { Route as LegaleDatiSanitariRouteImport } from './routes/legale.dati-sanitari'
 import { Route as LegaleDirittiRouteImport } from './routes/legale.diritti'
@@ -82,6 +83,12 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAreaPersonaleRoute =
+  AuthenticatedAreaPersonaleRouteImport.update({
+    id: '/area-personale',
+    path: '/area-personale',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const LegaleCookieRoute = LegaleCookieRouteImport.update({
   id: '/legale/cookie',
   path: '/legale/cookie',
@@ -195,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/risultati': typeof RisultatiRoute
   '/testimonianze': typeof TestimonianzeRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/area-personale': typeof AuthenticatedAreaPersonaleRoute
   '/legale/cookie': typeof LegaleCookieRoute
   '/legale/dati-sanitari': typeof LegaleDatiSanitariRoute
   '/legale/diritti': typeof LegaleDirittiRoute
@@ -223,6 +231,7 @@ export interface FileRoutesByTo {
   '/magazine': typeof MagazineRoute
   '/risultati': typeof RisultatiRoute
   '/testimonianze': typeof TestimonianzeRoute
+  '/area-personale': typeof AuthenticatedAreaPersonaleRoute
   '/legale/cookie': typeof LegaleCookieRoute
   '/legale/dati-sanitari': typeof LegaleDatiSanitariRoute
   '/legale/diritti': typeof LegaleDirittiRoute
@@ -254,6 +263,7 @@ export interface FileRoutesById {
   '/risultati': typeof RisultatiRoute
   '/testimonianze': typeof TestimonianzeRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/_authenticated/area-personale': typeof AuthenticatedAreaPersonaleRoute
   '/legale/cookie': typeof LegaleCookieRoute
   '/legale/dati-sanitari': typeof LegaleDatiSanitariRoute
   '/legale/diritti': typeof LegaleDirittiRoute
@@ -285,6 +295,7 @@ export interface FileRouteTypes {
     | '/risultati'
     | '/testimonianze'
     | '/admin'
+    | '/area-personale'
     | '/legale/cookie'
     | '/legale/dati-sanitari'
     | '/legale/diritti'
@@ -313,6 +324,7 @@ export interface FileRouteTypes {
     | '/magazine'
     | '/risultati'
     | '/testimonianze'
+    | '/area-personale'
     | '/legale/cookie'
     | '/legale/dati-sanitari'
     | '/legale/diritti'
@@ -343,6 +355,7 @@ export interface FileRouteTypes {
     | '/risultati'
     | '/testimonianze'
     | '/_authenticated/admin'
+    | '/_authenticated/area-personale'
     | '/legale/cookie'
     | '/legale/dati-sanitari'
     | '/legale/diritti'
@@ -447,6 +460,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/area-personale': {
+      id: '/_authenticated/area-personale'
+      path: '/area-personale'
+      fullPath: '/area-personale'
+      preLoaderRoute: typeof AuthenticatedAreaPersonaleRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/legale/cookie': {
@@ -616,10 +636,12 @@ const AuthenticatedAdminRouteWithChildren =
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+  AuthenticatedAreaPersonaleRoute: typeof AuthenticatedAreaPersonaleRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+  AuthenticatedAreaPersonaleRoute: AuthenticatedAreaPersonaleRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

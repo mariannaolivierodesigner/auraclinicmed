@@ -42,11 +42,10 @@ Sia in Pazienti che in Lead (dopo la conversione) c'è un pulsante "Fissa appunt
 che porta in Agenda con il paziente già selezionato.
 
 ## ⚠️ Registrazione automatica come "admin" — SOLO per la demo pubblica
-La migrazione `20260904210000_demo_auto_admin_role.sql` fa sì che chiunque si registri
-sul sito demo pubblico riceva subito il ruolo **admin** — comodo per far provare la demo
-ai potenziali clienti, ma **da disattivare obbligatoriamente prima di consegnare il
-prodotto a un cliente reale**, altrimenti chiunque si registrasse sul sito del cliente
-otterrebbe accesso completo ai dati reali dei pazienti. Per disattivarla: creare una
-nuova migrazione che rimette la funzione `handle_new_user` alla versione originale
-(senza la riga che inserisce in `user_roles`) — se serve, la preparo io al momento
-della consegna.
+Chiunque si registri (staff o paziente, tramite l'area personale) riceve subito il ruolo
+**admin** — comodo per far provare il gestionale ai potenziali clienti senza bisogno di
+abilitarli a mano, ma **da disattivare obbligatoriamente prima di consegnare il prodotto
+a un cliente reale**: un paziente vero che si registrasse otterrebbe accesso completo a
+tutti i dati di tutti gli altri pazienti. Per disattivarla quando arriva il momento,
+basta una piccola migrazione che rimette `handle_new_user` alla versione senza
+l'inserimento in `user_roles` — la preparo io alla consegna.

@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -62,6 +62,14 @@ export function SiteNav() {
 
           <div className="flex items-center gap-2">
             <ThemeToggle className="hidden sm:inline-flex" />
+            <Link
+              to="/area-personale"
+              className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
+              title="Area personale pazienti"
+            >
+              <User className="size-4" />
+              Area personale
+            </Link>
             <Button asChild variant="hero" size="sm" className="hidden rounded-full px-5 sm:inline-flex">
               <Link to="/contatti">Prenota</Link>
             </Button>
@@ -109,6 +117,20 @@ export function SiteNav() {
                   <Link to="/contatti">Prenota una consulenza</Link>
                 </Button>
                 <ThemeToggle />
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.46, duration: 0.5, ease: EASE }}
+                className="mt-4"
+              >
+                <Link
+                  to="/area-personale"
+                  className="inline-flex items-center gap-1.5 text-sm text-muted-foreground"
+                >
+                  <User className="size-4" />
+                  Area personale pazienti
+                </Link>
               </motion.div>
             </div>
           </motion.div>
