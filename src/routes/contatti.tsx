@@ -136,8 +136,9 @@ function ContactPage() {
                   </div>
                   <h2 className="display-md mt-6 text-2xl">Richiesta inviata</h2>
                   <p className="lede mt-3 text-base">
-                    Grazie {form.name.split(" ")[0]}. La segreteria ti contatterà entro 24 ore
-                    lavorative all'indirizzo {form.email}.
+                    Grazie {form.name.split(" ")[0]}. La segreteria ti chiamerà al{" "}
+                    {form.phone} entro 24 ore lavorative per capire insieme le tue esigenze e
+                    fissare la data della tua prima consulenza.
                   </p>
                 </motion.div>
               ) : (

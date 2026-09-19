@@ -11,8 +11,8 @@ export function SiteFooter() {
   const categories = data?.categories ?? [];
   return (
     <footer className="border-t border-border bg-secondary/60">
-      <div className="container-aura py-20">
-        <div className="grid gap-12 md:grid-cols-4">
+      <div className="container-aura py-10 md:py-20">
+        <div className="hidden gap-12 md:grid md:grid-cols-4">
           <div>
             <div className="text-[1.05rem] font-semibold tracking-[-0.02em]">
               AURA<span className="text-sage"> Clinic</span>
@@ -111,7 +111,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-border pt-8 text-xs leading-relaxed text-muted-foreground">
+        <div className="text-xs leading-relaxed text-muted-foreground md:mt-16 md:border-t md:border-border md:pt-8">
           <p>
             AURA Clinic S.r.l. — P.IVA 00000000000 — Direttore Sanitario Dott. Alessandro Rinaldi,
             iscritto all'Ordine dei Medici di Milano n. 00000. Autorizzazione sanitaria n. 0000.

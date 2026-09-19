@@ -7,7 +7,6 @@ import { Reveal, CountUp } from "@/components/site/motion-primitives";
 import { getTreatmentsCatalog } from "@/lib/treatments-catalog.functions";
 import heroImg from "@/assets/hero-clinic.jpg";
 import doctorImg from "@/assets/doctor-portrait.jpg";
-import silkImg from "@/assets/texture-silk.jpg";
 
 export const Route = createFileRoute("/")({
   loader: () => getTreatmentsCatalog(),
@@ -208,8 +207,8 @@ function Home() {
       </section>
 
       {/* RISULTATI */}
-      <section className="relative overflow-hidden py-28 md:py-36">
-        <div className="container-aura grid items-center gap-14 md:grid-cols-2">
+      <section className="py-28 md:py-36">
+        <div className="container-aura max-w-2xl">
           <Reveal>
             <p className="eyebrow">Risultati</p>
             <h2 className="display-lg mt-4">Prima e dopo, senza filtri.</h2>
@@ -220,18 +219,6 @@ function Home() {
             <Button asChild variant="hero" size="pill" className="mt-8">
               <Link to="/risultati">Apri la galleria</Link>
             </Button>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <div className="overflow-hidden rounded-3xl">
-              <img
-                src={silkImg}
-                alt="Dettaglio materico di seta avorio"
-                width={1600}
-                height={900}
-                loading="lazy"
-                className="size-full object-cover"
-              />
-            </div>
           </Reveal>
         </div>
       </section>
