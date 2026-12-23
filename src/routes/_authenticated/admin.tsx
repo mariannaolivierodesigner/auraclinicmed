@@ -1,3 +1,5 @@
+import { seedDemo } from "@/lib/demo-seed";
+import { useEffect } from "react";
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -37,6 +39,11 @@ function AdminLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  useEffect(() => {
+    seedDemo().then((added) => {
+      if (added) queryClient.invalidateQueries();
+    });
+  }, [queryClient]);
   const { data } = useStaff();
   const isStaff = (data?.roles.length ?? 0) > 0;
 

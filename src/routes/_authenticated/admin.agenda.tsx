@@ -132,8 +132,16 @@ function AgendaPage() {
     onError: (e) => toast.error(e instanceof Error ? e.message : "Invio non riuscito"),
   });
 
+  const [showPast, setShowPast] = useState(false);
+  const [showForm, setShowForm] = useState(!!search.patient_id || !!search.title);
+  const todayStart = new Date().setHours(0, 0, 0, 0);
+  const visible = (appointments ?? []).filter(
+    (a) => showPast || new Date(a.starts_at).getTime() >= todayStart,
+  );
+  const hasPast = (appointments ?? []).some((a) => new Date(a.starts_at).getTime() < todayStart);
+
   const groups = new Map<string, typeof appointments>();
-  for (const a of appointments ?? []) {
+  for (const a of visible) {
     const day = new Date(a.starts_at).toLocaleDateString("it-IT", { dateStyle: "full" });
     groups.set(day, [...(groups.get(day) ?? []), a]);
   }
@@ -155,7 +163,20 @@ function AgendaPage() {
         </div>
       )}
 
-      <div className="card-aura mt-8 grid gap-5 p-6 md:grid-cols-2 md:p-8 lg:grid-cols-4">
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Button variant="hero" size="pill" onClick={() => setShowForm((v) => !v)}>
+          {showForm ? "Chiudi" : "Nuovo appuntamento"}
+        </Button>
+        {hasPast && (
+          <Button variant="outline" size="pill" onClick={() => setShowPast((v) => !v)}>
+            {showPast ? "Nascondi passati" : "Mostra passati"}
+          </Button>
+        )}
+      </div>
+
+      <div
+        className={`card-aura mt-6 gap-5 p-6 md:grid-cols-2 md:p-8 lg:grid-cols-4 ${showForm ? "grid" : "hidden"}`}
+      >
         <div className="md:col-span-2">
           <Label>Titolo</Label>
           <Input
@@ -216,20 +237,23 @@ function AgendaPage() {
         </div>
       </div>
 
-      <div className="mt-12 space-y-8">
+      <div className="mt-8 space-y-8">
         {[...groups.entries()].map(([day, items]) => (
           <div key={day}>
-            <h2 className="eyebrow">{day}</h2>
+            <h2 className="text-lg font-semibold first-letter:uppercase">{day}</h2>
             <div className="card-aura mt-3 divide-y divide-border">
               {(items ?? []).map((a) => (
                 <div key={a.id} className="flex flex-wrap items-center justify-between gap-3 p-5">
-                  <div>
+                  <span className="w-14 shrink-0 text-lg font-semibold">
+                    {new Date(a.starts_at).toLocaleTimeString("it-IT", { timeStyle: "short" })}
+                  </span>
+                  <div className="min-w-0 flex-1">
                     <div className="font-medium">{a.title}</div>
                     <div className="text-sm text-muted-foreground">
                       {a.patients
                         ? `${a.patients.first_name} ${a.patients.last_name}`
                         : "Senza paziente"}{" "}
-                      · {a.kind}
+                      · {a.kind.replaceAll("-", " ")}
                     </div>
                     <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
                       <span>
@@ -241,9 +265,6 @@ function AgendaPage() {
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-sm text-muted-foreground">
-                      {new Date(a.starts_at).toLocaleTimeString("it-IT", { timeStyle: "short" })}
-                    </span>
                     {a.patients?.phone && (
                       <>
                         <div className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -312,8 +333,8 @@ function AgendaPage() {
             </div>
           </div>
         ))}
-        {(appointments?.length ?? 0) === 0 && (
-          <p className="text-sm text-muted-foreground">Agenda vuota.</p>
+        {visible.length === 0 && (
+          <p className="text-sm text-muted-foreground">Nessun appuntamento in programma.</p>
         )}
       </div>
     </div>

@@ -59,8 +59,8 @@ function AuthPage() {
     return () => sub.subscription.unsubscribe();
   }, [dest, navigate]);
 
-  const submit = async () => {
-    const parsed = credentials.safeParse({ email, password });
+  const submit = async (creds = { email, password }) => {
+    const parsed = credentials.safeParse(creds);
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]!.message);
       return;
@@ -89,14 +89,20 @@ function AuthPage() {
           <h1 className="display-md mt-3 text-3xl">Accesso demo al gestionale</h1>
           <div className="mt-6 rounded-xl border border-dashed border-current/30 p-4 text-sm">
             <p className="font-semibold">Accesso demo, non serve registrarsi</p>
+            <button
+              type="button"
+              onClick={() => submit({ email: DEMO_EMAIL, password: DEMO_PASSWORD })}
+              disabled={loading}
+              className="mt-3 min-h-12 w-full cursor-pointer rounded-xl bg-foreground px-4 py-3 text-base font-semibold text-background disabled:opacity-60"
+            >
+              {loading ? "Accesso in corso…" : "Entra nella demo"}
+            </button>
+            <p className="mt-3 opacity-70">Un tocco e sei dentro. Dati di accesso:</p>
             <p className="mt-2 break-all">
               Email: <span className="select-all font-mono">{DEMO_EMAIL}</span>
             </p>
             <p className="mt-1">
               Password: <span className="select-all font-mono">{DEMO_PASSWORD}</span>
-            </p>
-            <p className="mt-2 opacity-70">
-              I campi sono già compilati: basta premere il pulsante di accesso.
             </p>
           </div>
 
@@ -131,7 +137,7 @@ function AuthPage() {
             size="pill"
             className="mt-7 w-full"
             disabled={loading}
-            onClick={submit}
+            onClick={() => submit()}
           >
             {loading ? "Attendi…" : "Accedi"}
           </Button>
