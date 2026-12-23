@@ -189,7 +189,7 @@ function TrattamentiPage() {
                 Pubblicata sul sito
               </label>
               <button
-                className="text-xs text-muted-foreground underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 items-center px-2 text-xs text-muted-foreground underline-offset-4 hover:underline"
                 onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteCategory.mutate(c.id)}
               >
                 Elimina
@@ -309,7 +309,7 @@ function TrattamentiPage() {
                         Pubblicato
                       </label>
                       <button
-                        className="text-xs text-muted-foreground underline-offset-4 hover:underline"
+                        className="inline-flex min-h-11 items-center px-2 text-xs text-muted-foreground underline-offset-4 hover:underline"
                         onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteTreatment.mutate(t.id)}
                       >
                         Elimina
