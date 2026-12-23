@@ -31,7 +31,7 @@ export function CookieBanner() {
     <AnimatePresence>
       {open && (
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.5, ease: EASE }}

@@ -53,9 +53,9 @@ function Dashboard() {
       <p className="eyebrow">Gestionale</p>
       <h1 className="display-md mt-3 text-3xl">Panoramica dello studio</h1>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map((s) => (
-          <Link key={s.label} to={s.to} className="card-aura card-hover p-6">
+          <Link key={s.label} to={s.to} className="card-aura card-hover p-4 md:p-6">
             <div className="text-3xl font-semibold tracking-[-0.03em]">{s.value}</div>
             <div className="mt-2 text-sm text-muted-foreground">{s.label}</div>
           </Link>

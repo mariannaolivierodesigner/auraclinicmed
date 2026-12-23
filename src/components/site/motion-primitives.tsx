@@ -5,8 +5,6 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Reveal({
   children,
-  delay = 0,
-  y = 28,
   className,
 }: {
   children: ReactNode;
@@ -14,34 +12,8 @@ export function Reveal({
   y?: number;
   className?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    if (inView) {
-      setShown(true);
-      return;
-    }
-    // Rete di sicurezza: in alcuni browser integrati (es. in-app di
-    // Instagram/WhatsApp) l'IntersectionObserver a volte non segnala mai
-    // l'ingresso in viewport, lasciando il contenuto invisibile per
-    // sempre. Dopo un breve ritardo lo mostriamo comunque.
-    const t = setTimeout(() => setShown(true), 1200);
-    return () => clearTimeout(t);
-  }, [inView]);
-
-  return (
-    <motion.div
-      ref={ref}
-      className={className}
-      initial={{ opacity: 0, y }}
-      animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      transition={{ duration: 0.85, delay, ease: EASE }}
-    >
-      {children}
-    </motion.div>
-  );
+  // Il contenuto è sempre visibile, senza aspettare animazioni.
+  return <div className={className}>{children}</div>;
 }
 
 export function CountUp({
@@ -74,5 +46,13 @@ export function CountUp({
     });
   }, [spring, suffix, decimals]);
 
-  return <span ref={ref}>0{suffix}</span>;
+  return (
+    <span ref={ref}>
+      {new Intl.NumberFormat("it-IT", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      }).format(to)}
+      {suffix}
+    </span>
+  );
 }

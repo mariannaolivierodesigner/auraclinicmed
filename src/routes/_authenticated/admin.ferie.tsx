@@ -254,7 +254,7 @@ function FeriePage() {
             {isAdmin && (
               <button
                 className="text-xs text-muted-foreground underline-offset-4 hover:underline"
-                onClick={() => remove.mutate(a.id)}
+                onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && remove.mutate(a.id)}
               >
                 Elimina
               </button>

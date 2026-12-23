@@ -190,7 +190,7 @@ function TrattamentiPage() {
               </label>
               <button
                 className="text-xs text-muted-foreground underline-offset-4 hover:underline"
-                onClick={() => deleteCategory.mutate(c.id)}
+                onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteCategory.mutate(c.id)}
               >
                 Elimina
               </button>
@@ -310,7 +310,7 @@ function TrattamentiPage() {
                       </label>
                       <button
                         className="text-xs text-muted-foreground underline-offset-4 hover:underline"
-                        onClick={() => deleteTreatment.mutate(t.id)}
+                        onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteTreatment.mutate(t.id)}
                       >
                         Elimina
                       </button>

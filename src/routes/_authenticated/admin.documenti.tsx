@@ -230,7 +230,7 @@ function DocumentsPage() {
               {isAdmin && (
                 <button
                   className="text-muted-foreground hover:text-destructive"
-                  onClick={() => remove.mutate({ id: d.id, file_path: d.file_path })}
+                  onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && remove.mutate({ id: d.id, file_path: d.file_path })}
                   aria-label="Elimina documento"
                 >
                   <Trash2 className="size-4" />

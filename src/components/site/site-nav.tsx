@@ -88,7 +88,7 @@ export function SiteNav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: EASE }}
@@ -98,7 +98,7 @@ export function SiteNav() {
               {links.map((l, i) => (
                 <motion.div
                   key={l.to}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.06 * i + 0.05, duration: 0.5, ease: EASE }}
                 >
@@ -108,7 +108,7 @@ export function SiteNav() {
                 </motion.div>
               ))}
               <motion.div
-                initial={{ opacity: 0, y: 18 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.5, ease: EASE }}
                 className="mt-8 flex items-center gap-3"
@@ -119,7 +119,7 @@ export function SiteNav() {
                 <ThemeToggle />
               </motion.div>
               <motion.div
-                initial={{ opacity: 0, y: 18 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.46, duration: 0.5, ease: EASE }}
                 className="mt-4"

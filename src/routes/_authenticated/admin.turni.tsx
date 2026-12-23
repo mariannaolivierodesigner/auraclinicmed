@@ -193,7 +193,7 @@ function TurniPage() {
                     {isAdmin && (
                       <button
                         className="text-xs text-muted-foreground underline-offset-4 hover:underline"
-                        onClick={() => remove.mutate(s.id)}
+                        onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && remove.mutate(s.id)}
                       >
                         Elimina
                       </button>

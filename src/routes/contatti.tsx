@@ -126,7 +126,7 @@ function ContactPage() {
             <div className="card-aura p-8 md:p-10">
               {done ? (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.96 }}
+                  initial={false}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, ease: EASE }}
                   className="py-10 text-center"
@@ -157,7 +157,7 @@ function ContactPage() {
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={step}
-                      initial={{ opacity: 0, x: 24 }}
+                      initial={false}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -24 }}
                       transition={{ duration: 0.4, ease: EASE }}

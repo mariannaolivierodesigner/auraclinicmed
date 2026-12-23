@@ -134,9 +134,12 @@ function AgendaPage() {
 
   const [showPast, setShowPast] = useState(false);
   const [showForm, setShowForm] = useState(!!search.patient_id || !!search.title);
+  const [kindFilter, setKindFilter] = useState("tutti");
   const todayStart = new Date().setHours(0, 0, 0, 0);
   const visible = (appointments ?? []).filter(
-    (a) => showPast || new Date(a.starts_at).getTime() >= todayStart,
+    (a) =>
+      (showPast || new Date(a.starts_at).getTime() >= todayStart) &&
+      (kindFilter === "tutti" || a.kind === kindFilter),
   );
   const hasPast = (appointments ?? []).some((a) => new Date(a.starts_at).getTime() < todayStart);
 
@@ -173,6 +176,20 @@ function AgendaPage() {
           </Button>
         )}
       </div>
+
+      <select
+        aria-label="Filtra per tipo"
+        value={kindFilter}
+        onChange={(e) => setKindFilter(e.target.value)}
+        className="mt-4 h-12 w-full rounded-xl border border-border bg-background px-3 text-base md:w-72"
+      >
+        <option value="tutti">Tutti i tipi</option>
+        {KINDS.map((k) => (
+          <option key={k} value={k}>
+            {k.charAt(0).toUpperCase() + k.slice(1).replaceAll("-", " ")}
+          </option>
+        ))}
+      </select>
 
       <div
         className={`card-aura mt-6 gap-5 p-6 md:grid-cols-2 md:p-8 lg:grid-cols-4 ${showForm ? "grid" : "hidden"}`}
@@ -323,7 +340,7 @@ function AgendaPage() {
                     )}
                     <button
                       className="text-xs text-muted-foreground underline-offset-4 hover:underline"
-                      onClick={() => remove.mutate(a.id)}
+                      onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && remove.mutate(a.id)}
                     >
                       Elimina
                     </button>

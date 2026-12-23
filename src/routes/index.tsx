@@ -59,7 +59,7 @@ function Home() {
           className="container-aura relative flex h-full flex-col items-center justify-center text-center"
         >
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE }}
             className="eyebrow"
@@ -67,7 +67,7 @@ function Home() {
             Chirurgia plastica ed estetica · Milano
           </motion.p>
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.08, ease: EASE }}
             className="display-xl mt-6 max-w-4xl"
@@ -77,7 +77,7 @@ function Home() {
             cura senza compromessi.
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 24 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.18, ease: EASE }}
             className="lede mt-7 max-w-2xl"
@@ -87,7 +87,7 @@ function Home() {
             stesso.
           </motion.p>
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.28, ease: EASE }}
             className="mt-10 flex flex-col gap-3 sm:flex-row"

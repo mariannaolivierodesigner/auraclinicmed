@@ -79,7 +79,7 @@ function AuthPage() {
   return (
     <section className="flex min-h-screen items-center justify-center px-4 py-24">
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="w-full max-w-md"
