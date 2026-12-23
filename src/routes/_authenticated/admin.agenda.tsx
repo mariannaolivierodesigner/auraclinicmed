@@ -284,10 +284,10 @@ function AgendaPage() {
                   <div className="flex flex-wrap items-center gap-3">
                     {a.patients?.phone && (
                       <>
-                        <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                           <span>Conferma:</span>
                           <button
-                            className="underline-offset-4 hover:underline disabled:opacity-50"
+                            className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm text-foreground disabled:opacity-50"
                             disabled={sendSms.isPending}
                             onClick={() =>
                               sendSms.mutate({ appointmentId: a.id, kind: "confirmation", channel: "sms" })
@@ -295,9 +295,9 @@ function AgendaPage() {
                           >
                             SMS
                           </button>
-                          <span>·</span>
+                          
                           <button
-                            className="underline-offset-4 hover:underline disabled:opacity-50"
+                            className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm text-foreground disabled:opacity-50"
                             disabled={sendSms.isPending}
                             onClick={() =>
                               sendSms.mutate({
@@ -310,10 +310,10 @@ function AgendaPage() {
                             WhatsApp
                           </button>
                         </div>
-                        <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                           <span>Promemoria:</span>
                           <button
-                            className="underline-offset-4 hover:underline disabled:opacity-50"
+                            className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm text-foreground disabled:opacity-50"
                             disabled={sendSms.isPending}
                             onClick={() =>
                               sendSms.mutate({ appointmentId: a.id, kind: "reminder", channel: "sms" })
@@ -321,9 +321,9 @@ function AgendaPage() {
                           >
                             SMS
                           </button>
-                          <span>·</span>
+                          
                           <button
-                            className="underline-offset-4 hover:underline disabled:opacity-50"
+                            className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm text-foreground disabled:opacity-50"
                             disabled={sendSms.isPending}
                             onClick={() =>
                               sendSms.mutate({
@@ -339,7 +339,7 @@ function AgendaPage() {
                       </>
                     )}
                     <button
-                      className="text-xs text-muted-foreground underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm text-foreground disabled:opacity-50 text-destructive"
                       onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && remove.mutate(a.id)}
                     >
                       Elimina
@@ -351,7 +351,19 @@ function AgendaPage() {
           </div>
         ))}
         {visible.length === 0 && (
-          <p className="text-sm text-muted-foreground">Nessun appuntamento in programma.</p>
+          <div className="text-sm text-muted-foreground">
+            <p>Nessun appuntamento in programma.</p>
+            <button
+              type="button"
+              className="mt-3 inline-flex min-h-11 items-center rounded-full bg-foreground px-5 text-background"
+              onClick={() => {
+                setKindFilter("tutti");
+                setShowPast(true);
+              }}
+            >
+              Mostra tutti gli appuntamenti
+            </button>
+          </div>
         )}
       </div>
     </div>
