@@ -111,11 +111,11 @@ function LeadsPage() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="text-lg font-semibold tracking-[-0.02em]">{l.name}</div>
-                <div className="mt-1 text-sm text-muted-foreground">
+                <div className="mt-1 flex flex-col text-sm break-all text-muted-foreground sm:block">
                   <a href={`mailto:${l.email}`} className="hover:text-foreground">
                     {l.email}
-                  </a>{" "}
-                  ·{" "}
+                  </a>
+                  <span className="hidden sm:inline"> · </span>
                   <a href={`tel:${l.phone}`} className="hover:text-foreground">
                     {l.phone}
                   </a>
@@ -124,14 +124,14 @@ function LeadsPage() {
                   {l.interest ?? "—"} · disponibilità: {l.slot ?? "—"}
                 </div>
               </div>
-              <div className="text-right">
+              <div className="w-full sm:w-auto sm:text-right">
                 <select
                   value={l.status}
                   onChange={(e) =>
                     updateLead.mutate({ id: l.id, patch: { status: e.target.value } })
                   }
                   disabled={updateLead.isPending}
-                  className="h-10 rounded-xl border border-border bg-background px-3 text-sm"
+                  className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm sm:w-auto"
                 >
                   {STATUSES.map((s) => (
                     <option key={s.value} value={s.value}>
@@ -139,18 +139,19 @@ function LeadsPage() {
                     </option>
                   ))}
                 </select>
-                <div className="mt-2 text-xs text-muted-foreground">
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 sm:mt-2 sm:block">
+                <div className="text-xs text-muted-foreground">
                   {new Date(l.created_at).toLocaleString("it-IT", {
                     dateStyle: "medium",
                     timeStyle: "short",
                   })}
                 </div>
-                <div className="mt-1 text-xs text-muted-foreground">
+                <div className="text-xs text-muted-foreground sm:mt-1">
                   Marketing: {l.marketing_consent ? "sì" : "no"}
                 </div>
                 {isAdmin && (
                   <button
-                    className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-destructive"
+                    className="ml-auto inline-flex min-h-11 items-center gap-1 text-xs text-muted-foreground hover:text-destructive sm:mt-2"
                     onClick={() => {
                       if (confirm(`Eliminare definitivamente il lead "${l.name}"?`))
                         remove.mutate(l.id);
@@ -160,6 +161,7 @@ function LeadsPage() {
                     Elimina
                   </button>
                 )}
+                </div>
               </div>
             </div>
 
@@ -188,12 +190,12 @@ function LeadsPage() {
                 </select>
               </div>
 
-              <div className="flex items-end justify-start gap-2 sm:justify-end">
+              <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-end sm:justify-end">
                 {l.converted_patient_id ? (
                   <>
                     <Link
                       to="/admin/pazienti"
-                      className="inline-flex items-center gap-2 rounded-full bg-sage/15 px-4 py-2 text-sm font-medium text-sage hover:bg-sage/20"
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-sage/15 px-4 py-2 text-sm font-medium text-sage hover:bg-sage/20"
                     >
                       <UserCheck className="size-4" />
                       Convertito in paziente
@@ -206,7 +208,7 @@ function LeadsPage() {
                           ? `Consulenza — ${l.interest}`
                           : `Appuntamento — ${l.name}`,
                       }}
-                      className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90"
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90"
                     >
                       <CalendarPlus className="size-4" />
                       Fissa appuntamento
@@ -216,6 +218,7 @@ function LeadsPage() {
                   <Button
                     variant="hero"
                     size="sm"
+                    className="min-h-11"
                     disabled={convert.isPending}
                     onClick={() => convert.mutate(l.id)}
                   >
