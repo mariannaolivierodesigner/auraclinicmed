@@ -86,19 +86,35 @@ function AdminLayout() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center gap-3 overflow-x-auto border-b border-border bg-background/80 px-4 py-3 backdrop-blur-xl md:hidden">
-          {nav.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="whitespace-nowrap text-sm text-muted-foreground"
-            >
-              {item.label}
+        <div className="border-b border-border bg-background px-4 py-4 md:hidden">
+          <div className="flex items-center justify-between">
+            <Link to="/" className="text-lg font-semibold tracking-[-0.03em]">
+              AURA<span className="text-sage">.</span>
             </Link>
-          ))}
-          <button onClick={signOut} className="whitespace-nowrap text-sm text-muted-foreground">
-            Esci
-          </button>
+            <button
+              onClick={signOut}
+              className="flex min-h-11 items-center gap-2 rounded-full border border-border px-4 text-sm"
+            >
+              <LogOut className="size-4" /> Esci
+            </button>
+          </div>
+          <nav className="mt-3 grid grid-cols-3 gap-2">
+            {nav.map((item) => {
+              const active = item.exact ? pathname === item.to : pathname.startsWith(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`flex min-h-16 flex-col items-center justify-center gap-1.5 rounded-xl px-1 py-2 text-center text-xs leading-tight ${
+                    active ? "bg-foreground text-background" : "bg-muted/60 text-muted-foreground"
+                  }`}
+                >
+                  <item.icon className="size-4" />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
 
         <main className="min-w-0 flex-1 px-5 py-8 md:px-10 md:py-12">

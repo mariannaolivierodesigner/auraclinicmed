@@ -117,7 +117,7 @@ function TurniPage() {
       </p>
 
       {isAdmin && (
-        <div className="card-aura mt-8 grid gap-5 p-6 md:grid-cols-4 md:p-8">
+        <div className="card-aura mt-8 grid gap-5 p-6 md:grid-cols-2 md:p-8 lg:grid-cols-4">
           <div className="md:col-span-2">
             <Label>Membro dello staff</Label>
             <select

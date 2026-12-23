@@ -155,7 +155,7 @@ function AgendaPage() {
         </div>
       )}
 
-      <div className="card-aura mt-8 grid gap-5 p-6 md:grid-cols-4 md:p-8">
+      <div className="card-aura mt-8 grid gap-5 p-6 md:grid-cols-2 md:p-8 lg:grid-cols-4">
         <div className="md:col-span-2">
           <Label>Titolo</Label>
           <Input
@@ -183,12 +183,12 @@ function AgendaPage() {
           >
             {KINDS.map((k) => (
               <option key={k} value={k}>
-                {k}
+                {k.charAt(0).toUpperCase() + k.slice(1).replaceAll("-", " ")}
               </option>
             ))}
           </select>
         </div>
-        <div className="md:col-span-3">
+        <div className="lg:col-span-3">
           <Label>Paziente</Label>
           <select
             className="mt-2 h-12 w-full rounded-xl border border-border bg-background px-3 text-sm"
