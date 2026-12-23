@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/page-hero";
-import { Reveal, CountUp } from "@/components/site/motion-primitives";
+import { Reveal } from "@/components/site/motion-primitives";
 import { Button } from "@/components/ui/button";
 import doctorImg from "@/assets/doctor-portrait.jpg";
 import heroImg from "@/assets/hero-clinic.jpg";
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/il-dottore")({
       {
         name: "description",
         content:
-          "Percorso formativo, filosofia dello studio e numeri di oltre vent'anni di chirurgia plastica ed estetica a Milano.",
+          "Percorso formativo, filosofia dello studio e approccio alla chirurgia plastica ed estetica a Milano.",
       },
       { property: "og:title", content: "Dott. Alessandro Rinaldi | AURA Clinic" },
       {
@@ -39,7 +39,7 @@ function DoctorPage() {
       <PageHero
         eyebrow="Chi siamo"
         title="Dott. Alessandro Rinaldi"
-        lede="Specialista in Chirurgia Plastica, Ricostruttiva ed Estetica. Vent'anni di sala operatoria, una sola idea guida: la chirurgia deve sparire dietro al risultato."
+        lede="Specialista in Chirurgia Plastica, Ricostruttiva ed Estetica. Una sola idea guida: la chirurgia deve sparire dietro al risultato."
       />
 
       <section className="py-20 md:py-28">
@@ -67,8 +67,7 @@ function DoctorPage() {
               limiti, di rischi. Non esistono percorsi standard, e non esistono risposte affrettate.
             </p>
             <p className="lede mt-4">
-              Circa un paziente su dieci esce dallo studio con il consiglio di non operarsi. È il
-              dato di cui andiamo più fieri.
+              A volte il consiglio è di non operare. Fa parte di una buona consulenza.
             </p>
           </Reveal>
         </div>
@@ -77,15 +76,13 @@ function DoctorPage() {
       <section className="border-y border-border bg-secondary/50 py-24">
         <div className="container-aura grid gap-12 text-center sm:grid-cols-4">
           {[
-            { n: 22, s: "", l: "anni di attività" },
-            { n: 4100, s: "+", l: "interventi eseguiti" },
-            { n: 31, s: "", l: "pubblicazioni scientifiche" },
-            { n: 48, s: "", l: "congressi come relatore" },
+            { t: "Ascolto", l: "prima di ogni proposta" },
+            { t: "Misura", l: "risultati naturali" },
+            { t: "Chiarezza", l: "su limiti e rischi" },
+            { t: "Continuità", l: "controlli dopo il percorso" },
           ].map((k, i) => (
             <Reveal key={k.l} delay={i * 0.07}>
-              <div className="display-md tabular-nums">
-                <CountUp to={k.n} suffix={k.s} />
-              </div>
+              <div className="display-md">{k.t}</div>
               <p className="mt-2 text-sm text-muted-foreground">{k.l}</p>
             </Reveal>
           ))}

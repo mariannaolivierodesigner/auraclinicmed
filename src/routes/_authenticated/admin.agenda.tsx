@@ -270,7 +270,7 @@ function AgendaPage() {
                       {a.patients
                         ? `${a.patients.first_name} ${a.patients.last_name}`
                         : "Senza paziente"}{" "}
-                      · {a.kind.replaceAll("-", " ")}
+                      · {a.kind.charAt(0).toUpperCase() + a.kind.slice(1).replaceAll("-", " ")}
                     </div>
                     <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
                       <span>

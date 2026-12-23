@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Reveal, CountUp } from "@/components/site/motion-primitives";
+import { Reveal } from "@/components/site/motion-primitives";
 import { getTreatmentsCatalog } from "@/lib/treatments-catalog.functions";
 import heroImg from "@/assets/hero-clinic.jpg";
 import doctorImg from "@/assets/doctor-portrait.jpg";
@@ -108,14 +108,12 @@ function Home() {
       <section className="border-y border-border bg-secondary/50 py-24">
         <div className="container-aura grid gap-12 text-center sm:grid-cols-3">
           {[
-            { n: 22, suffix: "", label: "anni di attività chirurgica" },
-            { n: 6400, suffix: "+", label: "pazienti seguiti" },
-            { n: 31, suffix: "", label: "pubblicazioni e relazioni a congressi" },
+            { t: "Ascolto", label: "una consulenza lunga, senza fretta" },
+            { t: "Chiarezza", label: "tempi, limiti e costi spiegati prima" },
+            { t: "Riservatezza", label: "i tuoi dati restano protetti" },
           ].map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08}>
-              <div className="display-lg tabular-nums">
-                <CountUp to={s.n} suffix={s.suffix} />
-              </div>
+              <div className="display-md">{s.t}</div>
               <p className="mt-3 text-sm text-muted-foreground">{s.label}</p>
             </Reveal>
           ))}
@@ -190,7 +188,7 @@ function Home() {
             <h2 className="display-lg mt-4">Dott. Alessandro Rinaldi</h2>
             <p className="lede mt-6">
               Specialista in Chirurgia Plastica, Ricostruttiva ed Estetica. Formazione tra Milano e
-              Parigi, oltre vent'anni di sala operatoria e una convinzione semplice: il risultato
+              Parigi, un percorso in sala operatoria e una convinzione semplice: il risultato
               migliore è quello che nessuno riconosce come chirurgico.
             </p>
             <p className="lede mt-4">
@@ -211,10 +209,10 @@ function Home() {
         <div className="container-aura max-w-2xl">
           <Reveal>
             <p className="eyebrow">Risultati</p>
-            <h2 className="display-lg mt-4">Prima e dopo, senza filtri.</h2>
+            <h2 className="display-lg mt-4">Prima e dopo, a confronto.</h2>
             <p className="lede mt-6">
-              Una galleria interattiva di casi reali, pubblicati esclusivamente con consenso
-              esplicito, revocabile e documentato. Dove richiesto, i volti sono anonimizzati.
+              Una galleria interattiva con immagini di esempio, per vedere come si presentano i
+              risultati pubblicati con consenso esplicito e revocabile.
             </p>
             <Button asChild variant="hero" size="pill" className="mt-8">
               <Link to="/risultati">Apri la galleria</Link>

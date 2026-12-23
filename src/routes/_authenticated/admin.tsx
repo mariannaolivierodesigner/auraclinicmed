@@ -105,14 +105,14 @@ function AdminLayout() {
               <LogOut className="size-4" /> Esci
             </button>
           </div>
-          <nav className="mt-3 grid grid-cols-3 gap-2">
+          <nav className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
             {nav.map((item) => {
               const active = item.exact ? pathname === item.to : pathname.startsWith(item.to);
               return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`flex min-h-16 flex-col items-center justify-center gap-1.5 rounded-xl px-1 py-2 text-center text-xs leading-tight ${
+                  className={`flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm ${
                     active ? "bg-foreground text-background" : "bg-muted/60 text-muted-foreground"
                   }`}
                 >

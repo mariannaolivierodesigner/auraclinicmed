@@ -26,12 +26,18 @@ const fullName = (i: number) => PEOPLE[i % 8]!.join(" ");
 const mail = (i: number) => `${PEOPLE[i % 8]!.join(".").toLowerCase()}@demo.example.com`;
 const phone = (i: number) => `+39 000 000 00${String(i + 1).padStart(2, "0")}`;
 
+const closed = (d: Date) =>
+  d.getDay() === 0 ||
+  ["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", "12-08", "12-25", "12-26"].includes(
+    `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
+  );
+
 function at(offset: number, hour = 9, minute = 0) {
   const d = new Date();
-  if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+  while (closed(d)) d.setDate(d.getDate() + 1);
   for (let left = Math.abs(offset); left > 0; ) {
     d.setDate(d.getDate() + Math.sign(offset));
-    if (d.getDay() !== 0) left--;
+    if (!closed(d)) left--;
   }
   d.setHours(hour, minute, 0, 0);
   return d;
@@ -79,6 +85,12 @@ async function upcomingCount(table: string) {
     .lt("starts_at", new Date(from.getTime() + 7 * 86400000).toISOString());
   if (error) throw error;
   return (n ?? 0) as number;
+}
+
+async function dropHolidays() {
+  const { data } = await db.from("appointments").select("id, starts_at").gte("starts_at", new Date().toISOString());
+  const ids = ((data ?? []) as any[]).filter((a) => closed(new Date(a.starts_at))).map((a) => a.id);
+  if (ids.length) await db.from("appointments").delete().in("id", ids);
 }
 
 let running: Promise<boolean> | null = null;
@@ -136,6 +148,7 @@ async function pendingDocument() {
 }
 
 async function seed(me: string) {
+  await dropHolidays();
   if ((await count("patients", "email", "%@demo.example.com")) > 0) {
     const added = await pendingDocument();
     if ((await upcomingCount("appointments")) >= 4) return added;

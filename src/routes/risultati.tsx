@@ -17,12 +17,12 @@ export const Route = createFileRoute("/risultati")({
       {
         name: "description",
         content:
-          "Galleria interattiva di casi reali, pubblicati solo con consenso esplicito e revocabile. Filtra per tipo di intervento.",
+          "Galleria interattiva con immagini di esempio. Filtra per tipo di intervento.",
       },
       { property: "og:title", content: "Risultati prima e dopo | AURA Clinic" },
       {
         property: "og:description",
-        content: "Casi documentati, consenso esplicito, anonimizzazione su richiesta.",
+        content: "Casi di esempio, consenso esplicito, anonimizzazione su richiesta.",
       },
     ],
   }),

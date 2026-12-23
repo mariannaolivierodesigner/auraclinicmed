@@ -45,7 +45,7 @@ function Dashboard() {
     { label: "Lead da lavorare", value: data?.leads ?? "…", to: "/admin/lead" },
     { label: "Pazienti in archivio", value: data?.patients ?? "…", to: "/admin/pazienti" },
     { label: "Appuntamenti oggi", value: data?.today ?? "…", to: "/admin/agenda" },
-    { label: "Documenti da firmare", value: data?.docs ?? "…", to: "/admin/documenti" },
+    { label: data?.docs === 1 ? "Documento da firmare" : "Documenti da firmare", value: data?.docs ?? "…", to: "/admin/documenti" },
   ] as const;
 
   return (
@@ -69,7 +69,7 @@ function Dashboard() {
             <div>
               <div className="font-medium">{a.title}</div>
               <div className="text-sm text-muted-foreground">
-                {a.patients ? `${a.patients.first_name} ${a.patients.last_name}` : "Senza paziente"} · {a.kind}
+                {a.patients ? `${a.patients.first_name} ${a.patients.last_name}` : "Senza paziente"} · {({ consulenza: "Consulenza", controllo: "Controllo", "medicina-estetica": "Medicina estetica", intervento: "Intervento" } as Record<string, string>)[a.kind] ?? a.kind}
               </div>
             </div>
             <div className="text-sm text-muted-foreground">
