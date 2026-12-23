@@ -41,8 +41,8 @@ const credentials = z.object({
 function AuthPage() {
   const navigate = useNavigate();
   const search = useSearch({ from: "/auth" });
-  const [email, setEmail] = useState(DEMO_EMAIL);
-  const [password, setPassword] = useState(DEMO_PASSWORD);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
   const dest = search.redirect && search.redirect.startsWith("/") ? search.redirect : "/admin";
@@ -89,12 +89,7 @@ function AuthPage() {
           <h1 className="display-md mt-3 text-3xl">Accesso demo al gestionale</h1>
           <div className="mt-6 rounded-xl border border-dashed border-current/30 p-4 text-sm">
             <p className="font-semibold">Accesso demo, non serve registrarsi</p>
-            <p className="mt-2 break-all">
-              Email: <span className="select-all font-mono">{DEMO_EMAIL}</span>
-            </p>
-            <p className="mt-1">
-              Password: <span className="select-all font-mono">{DEMO_PASSWORD}</span>
-            </p>
+<p className="mt-2 text-muted-foreground">Un clic e sei dentro. I dati sono di prova.</p>
             <button
               type="button"
               onClick={() => submit({ email: DEMO_EMAIL, password: DEMO_PASSWORD })}
@@ -105,7 +100,9 @@ function AuthPage() {
             </button>
           </div>
 
-          <div className="mt-6 grid gap-5">
+          <details className="mt-6">
+<summary className="cursor-pointer py-3 text-sm underline underline-offset-4">Accesso riservato allo staff</summary>
+<div className="mt-6 grid gap-5">
             <div>
               <Label htmlFor="email">Email</Label>
               <Input
@@ -140,6 +137,7 @@ function AuthPage() {
           >
             {loading ? "Attendi…" : "Accedi"}
           </Button>
+</details>
 
           <p className="mt-8 text-xs text-muted-foreground">
             <Link to="/" className="underline underline-offset-4">

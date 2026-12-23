@@ -121,9 +121,24 @@ async function appointments(patients: any[], slots: [number, number, number][], 
   );
 }
 
+async function pendingDocument() {
+  const { count: n, error } = await db
+    .from("documents")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "da-firmare");
+  if (error || n) return false;
+  const patient = (await read("patients"))[0];
+  if (!patient) return false;
+  const rows = await put("documents", [
+    { kind: "consenso-informato", title: "Consenso informato da firmare", patient_id: patient.id, status: "da-firmare" },
+  ]);
+  return rows.length > 0;
+}
+
 async function seed(me: string) {
   if ((await count("patients", "email", "%@demo.example.com")) > 0) {
-    if ((await upcomingCount("appointments")) >= 4) return false;
+    const added = await pendingDocument();
+    if ((await upcomingCount("appointments")) >= 4) return added;
     await appointments(await read("patients"), UPCOMING, "programmato");
     return true;
   }
@@ -175,6 +190,7 @@ async function seed(me: string) {
     "documents",
     docs.map((kind, i) => ({ kind, title: `${titles[i]} - ${fullName(i)}`, patient_id: patients[i]?.id, status: "archiviato" })),
   );
+  await pendingDocument();
   await put(
     "staff_shifts",
     [0, 1, 2, 3, 4].map((d) => ({ staff_id: me, created_by: me, role_label: "Reception", note: "Turno demo", starts_at: iso(d, 9), ends_at: iso(d, 17) })),

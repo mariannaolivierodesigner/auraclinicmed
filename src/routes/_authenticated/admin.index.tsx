@@ -42,10 +42,10 @@ function Dashboard() {
   });
 
   const stats = [
-    { label: "Lead da lavorare", value: data?.leads ?? 0, to: "/admin/lead" },
-    { label: "Pazienti in archivio", value: data?.patients ?? 0, to: "/admin/pazienti" },
-    { label: "Appuntamenti oggi", value: data?.today ?? 0, to: "/admin/agenda" },
-    { label: "Documenti da firmare", value: data?.docs ?? 0, to: "/admin/documenti" },
+    { label: "Lead da lavorare", value: data?.leads ?? "…", to: "/admin/lead" },
+    { label: "Pazienti in archivio", value: data?.patients ?? "…", to: "/admin/pazienti" },
+    { label: "Appuntamenti oggi", value: data?.today ?? "…", to: "/admin/agenda" },
+    { label: "Documenti da firmare", value: data?.docs ?? "…", to: "/admin/documenti" },
   ] as const;
 
   return (
